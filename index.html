@@ -8,31 +8,114 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#111113;--panel:#1b1b1f;--panel2:#222126;--paper:#f0e9dc;--ink:#302d2b;--muted:#a9a19a;--gold:#c7a66a;--gold2:#e1c994;--line:#39363a;--cream:#e9dfcc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% 0%,#30271f 0,#171719 40%,#101012 100%);color:#eee8df;font-family:Montserrat,Arial,sans-serif}
-button{font:inherit;cursor:pointer}.layout{max-width:1440px;margin:auto;display:grid;grid-template-columns:290px minmax(0,1fr);gap:24px;padding:24px;min-height:100vh}
-aside{position:sticky;top:24px;height:calc(100vh - 48px);background:#19191d;border:1px solid #383238;border-radius:20px;padding:23px 17px;display:flex;flex-direction:column;box-shadow:0 20px 60px #0005}
-.brand{font:600 31px/1 'Cormorant Garamond',serif;color:var(--gold2);margin:3px 8px 7px}.sub{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#a89c8a;margin:0 8px 21px}
-.toc{overflow:auto;display:flex;flex-direction:column;gap:4px;padding-right:3px}.toc button{border:0;background:transparent;color:#d9d2c8;text-align:left;border-radius:9px;padding:10px 9px;font-size:10px;line-height:1.45}.toc button:hover,.toc button.active{background:#ffffff12;color:var(--gold2)}.toc button span{color:var(--gold);margin-right:8px;font-variant-numeric:tabular-nums}
-.sidefoot{margin-top:auto;padding:14px 8px 0;color:#8f8983;font-size:9px;line-height:1.7;border-top:1px solid #343136}
-main{min-width:0}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:15px}.toolbar small{font-size:10px;color:#b9ad9b;letter-spacing:.1em}.actions{display:flex;gap:7px;flex-wrap:wrap}.actions button,.nav button{background:#211f22;border:1px solid #4b443d;color:#e8ddc8;border-radius:30px;padding:9px 13px;font-size:10px}
-.cover{min-height:340px;padding:48px clamp(25px,6vw,72px);border:1px solid #66543b;border-radius:22px;background:linear-gradient(125deg,#201d1c 0%,#29221d 55%,#161619 100%);position:relative;overflow:hidden;margin-bottom:18px}
-.cover:before{content:"";position:absolute;width:380px;height:380px;border:1px solid #c7a66a44;border-radius:50%;right:-80px;top:-125px;box-shadow:0 0 0 24px #c7a66a0c,0 0 0 52px #c7a66a08}
-.cover:after{content:"✧";position:absolute;right:80px;top:65px;font-size:150px;color:#c7a66a55}
-.kicker{font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}.cover h1{font:600 clamp(48px,7vw,86px)/.86 'Cormorant Garamond',serif;color:#e8d4a9;max-width:650px;margin:27px 0 18px}.cover p{font-size:12px;line-height:1.9;color:#d2c9bd;max-width:560px}.cover .year{font:500 19px 'Cormorant Garamond',serif;color:#bba47b;margin-top:24px}
-.paper{background:var(--paper);color:var(--ink);border-radius:20px;min-height:65vh;padding:clamp(23px,5vw,62px);box-shadow:0 20px 60px #0003}.page{display:none;max-width:850px;margin:auto}.page.active{display:block;animation:appear .24s ease}@keyframes appear{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
-.eyebrow{font-size:9px;letter-spacing:.17em;text-transform:uppercase;color:#8b7654;margin-bottom:15px;line-height:1.6}h2{font:600 clamp(32px,4.5vw,48px)/1.02 'Cormorant Garamond',serif;color:#302b27;margin:0 0 25px}
-.prose{font-size:13px;line-height:1.95}.prose p{margin:0 0 1.05em}.prose h3{font:600 24px 'Cormorant Garamond',serif;color:#735d3d;margin:26px 0 9px}.prose ul{padding-left:22px}.prose li{margin:0 0 8px}.lead{font-size:15px;color:#5a4934}.callout{border-left:2px solid #b89a66;padding:12px 17px;margin:22px 0;background:#e8dfd0}
-.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:20px 0}.metric{padding:14px;background:#e7dece;border:1px solid #d6c9b3;border-radius:12px}.metric b{display:block;font:600 27px 'Cormorant Garamond',serif;color:#765d37}.metric small{font-size:9px;line-height:1.5;color:#70685e}
-.month{border-top:1px solid #d8cdbb;padding:17px 0}.month h3{margin:0 0 7px}.month strong{color:#765d37}.note{margin-top:24px;padding-top:16px;border-top:1px solid #d5c9b8}.note label{display:block;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#88795f;margin-bottom:8px}textarea{width:100%;min-height:100px;border:1px solid #d1c4b0;background:#faf6ee;border-radius:10px;padding:12px;font:12px/1.7 Montserrat;color:#302d2b;resize:vertical}.save-note{display:flex;justify-content:flex-end;margin-top:8px}.save-note button{border:0;background:#332b24;color:#f4ead8;border-radius:20px;padding:9px 15px;font-size:10px}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:15px 3px}.nav button:disabled{opacity:.3;cursor:not-allowed}.counter{font-size:10px;color:#b5a995}.progress{height:3px;background:#3c3837;border-radius:4px;overflow:hidden;margin:0 3px 17px}.progress span{display:block;height:100%;width:0;background:var(--gold)}
-.placeholder{border:1px dashed #b6a486;padding:18px;border-radius:12px;color:#766a58;background:#ebe3d5}
-@media(max-width:850px){.layout{display:block;padding:11px}aside{position:relative;top:auto;height:auto;margin-bottom:12px;padding:15px}.toc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:210px}.brand{font-size:25px}.cover{padding:30px 25px;min-height:270px}.cover:after{right:25px;top:60px;font-size:100px}.paper{min-height:55vh}.prose{font-size:12px}}
-@media print{body{background:white;color:#222}.layout{display:block;padding:0;max-width:none}aside,.toolbar,.nav,.progress,.note,.cover{display:none!important}.paper{padding:0;background:white;box-shadow:none}.page{display:block!important;page-break-after:always;padding:12mm 10mm}.page:last-child{page-break-after:auto}h2{font-size:27pt}.prose{font-size:10.5pt;line-height:1.6}}
+:root{--ink:#302923;--paper:#f4eee3;--paper-deep:#e9dfcf;--gold:#c8a66b;--gold-light:#e8d5ad;--night:#151416;--night-2:#211e20;--muted:#a99d8d;--line:#d9cdbb;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Montserrat',Arial,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 75% 4%,#30271f 0,#1b191a 34%,#101012 78%);color:#eee8df;font-family:var(--sans);min-height:100vh}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.layout{width:min(1540px,100%);margin:0 auto;display:grid;grid-template-columns:280px minmax(0,1fr);gap:30px;padding:26px 30px 36px;min-height:100vh}
+aside{position:sticky;top:24px;height:calc(100vh - 48px);min-height:520px;background:linear-gradient(160deg,#242124,#18171a 72%);border:1px solid #49413a;border-radius:20px;padding:25px 18px 17px;display:flex;flex-direction:column;box-shadow:0 24px 70px #0006;overflow:hidden}
+.brand{font:600 30px/.95 var(--serif);color:var(--gold-light);margin:2px 8px 9px;max-width:210px}
+.sub{font-size:8px;line-height:1.8;letter-spacing:.18em;text-transform:uppercase;color:#b8a98f;margin:0 8px 20px}
+.side-rule{height:1px;background:linear-gradient(90deg,#c8a66b88,transparent);margin:0 8px 12px}
+.toc{overflow:auto;display:flex;flex-direction:column;gap:3px;padding:0 4px 8px 0;scrollbar-width:thin;scrollbar-color:#75634a transparent}
+.toc button{border:1px solid transparent;background:transparent;color:#d9d1c7;text-align:left;border-radius:9px;padding:9px 10px;font-size:10px;line-height:1.5;transition:.18s}
+.toc button:hover{background:#ffffff0b;border-color:#ffffff12;color:#fff}
+.toc button.active{background:linear-gradient(90deg,#c8a66b24,#c8a66b08);border-color:#c8a66b55;color:#f1dfba}
+.toc button span{display:inline-block;min-width:24px;color:var(--gold);font-variant-numeric:tabular-nums}
+.sidefoot{margin-top:auto;padding:14px 8px 0;color:#91877d;font-size:8px;line-height:1.8;border-top:1px solid #393438;letter-spacing:.05em}
+main{min-width:0;max-width:1120px;width:100%;margin:0 auto}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:10px 13px;border:1px solid #403a35;border-radius:14px;background:#1a191bbd;backdrop-filter:blur(10px)}
+.toolbar small{font-size:9px;color:#c5b69d;letter-spacing:.16em;text-transform:uppercase}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button,.nav button{background:linear-gradient(180deg,#302b2a,#211f21);border:1px solid #625342;color:#f0e4ce;border-radius:30px;padding:9px 14px;font-size:9px;letter-spacing:.03em;transition:background .18s,border-color .18s,transform .18s}
+.actions button:hover,.nav button:not(:disabled):hover{background:#41372d;border-color:var(--gold);transform:translateY(-1px)}
+#menuToggle{display:none}
+.cover{min-height:430px;padding:clamp(34px,6vw,78px);border:1px solid #806944;border-radius:20px;background:radial-gradient(circle at 82% 28%,#7b603322 0 14%,transparent 14.5%),linear-gradient(128deg,#211d1b 0%,#30251e 53%,#171619 100%);position:relative;overflow:hidden;margin-bottom:20px;box-shadow:0 24px 65px #0004}
+.cover:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #d2b57955;border-radius:50%;right:-95px;top:-130px;box-shadow:0 0 0 22px #c7a66a0b,0 0 0 48px #c7a66a08,0 0 0 78px #c7a66a06}
+.cover:after{content:"✧";position:absolute;right:clamp(28px,7vw,100px);top:72px;font:200px/1 var(--serif);color:#d5b87a4a;pointer-events:none}
+.kicker{font-size:9px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);position:relative;z-index:1}
+.cover h1{font:600 clamp(54px,7vw,94px)/.82 var(--serif);letter-spacing:-.025em;color:#efdfbd;max-width:660px;margin:32px 0 22px;position:relative;z-index:1;text-shadow:0 5px 25px #0004}
+.cover p{font-size:12px;line-height:2;color:#d7cbbc;max-width:560px;position:relative;z-index:1}
+.cover .year{font:500 21px var(--serif);letter-spacing:.06em;color:#d1b782;margin-top:30px;position:relative;z-index:1}
+.cover .year:before{content:"";display:block;width:74px;height:1px;background:var(--gold);margin-bottom:17px}
+.progress{height:3px;background:#49413a;border-radius:4px;overflow:hidden;margin:0 5px 17px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9b7846,#ead5a5);transition:width .25s}
+.paper{background:linear-gradient(135deg,#f7f1e7,#eee5d7);color:var(--ink);border:1px solid #d8cbb8;border-radius:8px;min-height:70vh;padding:clamp(28px,5.5vw,76px);box-shadow:0 28px 80px #0005;position:relative;overflow:hidden}
+.paper:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 31px,#b7a58b12 32px)}
+.page{display:none;position:relative;z-index:1;max-width:820px;min-height:52vh;margin:0 auto;animation:appear .24s ease}
+.page.active{display:block}
+@keyframes appear{from{opacity:.35;transform:translateY(7px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#92784e;margin-bottom:18px;line-height:1.7}
+h2{font:600 clamp(34px,4.4vw,54px)/.98 var(--serif);letter-spacing:-.012em;color:#302820;margin:0 0 30px;max-width:760px}
+.prose{font-size:13px;line-height:1.95;color:#39332d}
+.prose p{margin:0 0 1.1em}
+.prose h3{font:600 27px/1.1 var(--serif);color:#765d3b;margin:30px 0 12px}
+.prose h4{font:600 17px/1.3 var(--serif);color:#6e5739;margin:22px 0 8px}
+.prose ul,.prose ol{padding-left:23px;margin:12px 0 22px}
+.prose li{margin:0 0 9px;padding-left:3px}
+.prose li::marker{color:#a17e4b}
+.prose strong,.prose b{color:#302820;font-weight:700}
+.prose blockquote{margin:22px 0;padding:16px 20px;border-left:2px solid #b99a67;background:#e9dfd0;color:#554733}
+.lead{font-size:15px;line-height:1.9;color:#5a4934}
+.callout{border-left:2px solid #b89a66;padding:15px 19px;margin:25px 0;background:linear-gradient(90deg,#e9dfd0,#eee7db);border-radius:0 10px 10px 0;color:#4a4034}
+.metric-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px;margin:22px 0 26px}
+.metric{padding:17px 15px;background:linear-gradient(145deg,#eee5d6,#e4d8c5);border:1px solid #d6c7b1;border-radius:11px;box-shadow:0 5px 15px #8d765019}
+.metric b{display:block;font:600 31px/1 var(--serif);color:#765d37;margin-bottom:7px}
+.metric small{font-size:9px;line-height:1.6;color:#70685e}
+.month{border-top:1px solid #d8cdbb;padding:19px 0}
+.month h3{margin:0 0 8px}
+.month strong{color:#765d37}
+.note{margin:22px 4px 0;padding:17px 18px;border:1px solid #4a423a;border-radius:13px;background:#1c1a1b}
+.note label{display:block;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#c4ad83;margin-bottom:9px}
+textarea{width:100%;min-height:94px;border:1px solid #cbbda7;background:#f8f2e8;color:#302d2b;border-radius:9px;padding:13px;font:12px/1.7 var(--sans);resize:vertical}
+.save-note{display:flex;justify-content:flex-end;margin-top:8px}
+.save-note button{border:1px solid #66533a;background:#342c25;color:#f4ead8;border-radius:22px;padding:9px 16px;font-size:9px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 4px}
+.nav button:disabled{opacity:.32;cursor:not-allowed}
+.counter{font-size:9px;color:#b9ad9b;letter-spacing:.12em;font-variant-numeric:tabular-nums}
+@media(max-width:980px){.layout{grid-template-columns:235px minmax(0,1fr);gap:17px;padding:17px}.brand{font-size:26px}.paper{padding:34px}}
+@media(max-width:760px){
+ .layout{display:flex;flex-direction:column;gap:10px;padding:10px}
+ aside{position:relative;top:auto;height:auto;min-height:0;margin:0;padding:14px 14px 10px;border-radius:14px}
+ .brand{font-size:25px;margin-bottom:5px}.sub{margin-bottom:10px}
+ .toc{display:none;grid-template-columns:repeat(2,minmax(0,1fr));max-height:230px;overflow:auto}
+ aside.open .toc{display:grid}
+ .side-rule{margin-bottom:8px}
+ .sidefoot{display:none}
+ main{width:100%}
+ .toolbar{padding:8px 9px;margin-bottom:10px}
+ #menuToggle{display:inline-flex}
+ .cover{min-height:320px;padding:29px 24px;border-radius:14px;margin-bottom:12px}
+ .cover:before{width:280px;height:280px;right:-115px;top:-85px}
+ .cover:after{font-size:115px;right:22px;top:65px}
+ .cover h1{font-size:clamp(52px,14vw,76px);margin:26px 0 16px}
+ .cover p{font-size:11px;line-height:1.8;max-width:90%}
+ .paper{min-height:58vh;padding:27px 22px;border-radius:7px}
+ .page{min-height:48vh}
+ h2{font-size:clamp(33px,9vw,44px);margin-bottom:22px}
+ .prose{font-size:12px;line-height:1.85}
+ .prose h3{font-size:24px}
+ .nav button{padding:9px 12px}
+}
+@media print{
+ @page{size:A4;margin:16mm}
+ body{background:#fff!important;color:#222!important}
+ .layout{display:block;padding:0;max-width:none}
+ aside,.toolbar,.nav,.progress,.note{display:none!important}
+ .cover{display:block!important;min-height:250mm;border-radius:0;page-break-after:always;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ .paper{padding:0;background:#fff;border:0;box-shadow:none;overflow:visible}
+ .paper:before{display:none}
+ .page{display:block!important;min-height:0;max-width:none;page-break-after:always;break-after:page;padding:0}
+ .page:last-child{page-break-after:auto;break-after:auto}
+ h2{font-size:27pt}.prose{font-size:10.5pt;line-height:1.65}
+ .metric,.callout{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
 </style></head>
 <body><div class="layout">
 <aside><div class="brand">Возвращение к себе</div><div class="sub">Личная книга · 2027 · нумерология + Таро</div><nav class="toc" id="toc"></nav><div class="sidefoot">Личная библиотека<br>Нумерология + Таро · единая книга личного пути</div></aside>
-<main><div class="toolbar"><small>ЛИЧНЫЙ ГОД 13/4 · 2027</small><div class="actions"><button id="smaller">А−</button><button id="larger">А+</button><button id="print">Печать / PDF</button></div></div>
+<main><div class="toolbar"><small>ЛИЧНЫЙ ГОД 13/4 · 2027</small><div class="actions"><button id="menuToggle" aria-expanded="false">Разделы</button><button id="smaller">А−</button><button id="larger">А+</button><button id="print">Печать / PDF</button></div></div>
 <section class="cover" id="cover"><div class="kicker">Книга личного пути · нумерологический прогноз</div><h1>Возвращение<br>к себе</h1><p>Год, в котором важно не ждать, когда обстоятельства определятся за тебя, а постепенно создавать собственную опору — в отношениях, доме, работе, деньгах и личных проектах.</p><div class="year">2027 · год структуры, выбора и нового основания</div></section>
 <div class="progress"><span id="bar"></span></div><section class="paper" id="paper">
 <article class="page" data-title="Вступление" data-section="I · Нумерологический прогноз"><div class="eyebrow">Перед началом пути</div><h2>Эта книга — не приговор и не обещание</h2><div class="prose"><p class="lead">Это карта символических тенденций 2027 года, созданная на основе выбранной нумерологической системы.</p><p>Нумерология не является научным методом предсказания событий и не может достоверно определить решения других людей. Её задача здесь — дать язык для осмысления циклов, повторяющихся сценариев, личных ресурсов и возможных направлений развития.</p><p>Книга сохраняет нумерологическую картину и полный разбор Таро как два самостоятельных слоя. Затем отдельная часть сопоставляет совпадения, расхождения, акценты и практические выводы — не подгоняя одну систему под другую.</p><div class="callout"><b>Главный принцип:</b> символическая тенденция не отменяет свободу выбора. Решения, границы и реальные действия остаются за тобой.</div></div></article>
@@ -90,15 +173,36 @@ main{min-width:0}.toolbar{display:flex;justify-content:space-between;align-items
 <article class="page" data-title="Практические ориентиры" data-section="III · Сопоставление"><div class="eyebrow">Раздел III · Итоговая памятка</div><h2>Как проживать год 13/4</h2><div class="prose"><ul><li>Оценивать отношения по повторяющимся поступкам, а не по отдельным эмоциональным эпизодам.</li><li>Не принимать решения о совместной жизни только из страха потерять материальную или бытовую опору.</li><li>Выбрать ограниченное число профессиональных и авторских проектов и довести их до результата.</li><li>Развивать понятные источники дохода, фиксировать расходы и финансовые договорённости.</li><li>Укреплять домашние правила без борьбы за контроль и без отказа от эмоциональной близости.</li><li>Планировать личное время и восстановление так же серьёзно, как работу и семейные обязанности.</li><li>Не превращать ожидание сообщений, инициативы или решений других людей в центральное занятие года.</li><li>Считать новым началом не только появление нового человека, но и новый способ жить, выбирать и распоряжаться собственными ресурсами.</li></ul><div class="callout"><b>Фраза года:</b> «Я не жду, пока моя жизнь начнётся. Я строю её тем, что выбираю и делаю сегодня».</div><p>Возвращение к себе — не один большой жест, а множество последовательных решений: уважать собственный труд, беречь время, говорить прямо, завершать начатое и не брать чужую ответственность.</p></div></article>
 </section>
 <div class="nav"><button id="prev">← Назад</button><span class="counter" id="counter"></span><button id="next">Далее →</button></div>
-<div class="note"><label for="notes">Личные заметки к книге</label><textarea id="notes" placeholder="Мысли, наблюдения, вопросы, которые захочется вернуться и проверить…"></textarea><div class="save-note"><button id="save">Сохранить заметки</button></div></div>
+<div class="note"><label for="notes">Заметка к выбранной странице</label><textarea id="notes" placeholder="Мысли, наблюдения, вопросы, которые захочется вернуться и проверить…"></textarea><div class="save-note"><button id="save">Сохранить заметки</button></div></div>
 </main></div>
 <script>
 const pages=[...document.querySelectorAll('.page')],toc=document.getElementById('toc');let current=0,font=13;
 const groups=[];pages.forEach((p,i)=>{const s=p.dataset.section||'Раздел';let g=groups.find(x=>x.name===s);if(!g){g={name:s,items:[]};groups.push(g)}g.items.push({p,i})});
-groups.forEach(g=>{const h=document.createElement('div');h.style.cssText='font-size:8px;letter-spacing:.13em;text-transform:uppercase;color:#81786f;padding:12px 9px 3px';h.textContent=g.name;toc.append(h);g.items.forEach(({p,i})=>{const b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+p.dataset.title;b.onclick=()=>go(i);b.dataset.index=i;toc.append(b)})});
-const buttons=[...toc.querySelectorAll('button')];function go(i){current=Math.max(0,Math.min(pages.length-1,i));pages.forEach((p,n)=>p.classList.toggle('active',n===current));buttons.forEach(b=>b.classList.toggle('active',+b.dataset.index===current));document.getElementById('cover').style.display=current===0?'block':'none';document.getElementById('counter').textContent=(current+1)+' / '+pages.length;document.getElementById('bar').style.width=((current+1)/pages.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===pages.length-1;window.scrollTo({top:0,behavior:'smooth'})}
+groups.forEach(g=>{const head=document.createElement('div');head.style.cssText='font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#a99880;padding:13px 10px 4px';head.textContent=g.name;toc.append(head);g.items.forEach(({p,i})=>{const b=document.createElement('button');b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+p.dataset.title;b.onclick=()=>go(i);b.dataset.index=i;toc.append(b)})});
+const buttons=[...toc.querySelectorAll('button')],area=document.getElementById('notes'),save=document.getElementById('save'),notePrefix='alla-vozvrashchenie-k-sebe-2027-page-note-';
+function saveCurrentNote(){try{localStorage.setItem(notePrefix+current,area.value)}catch(e){}}
+function loadCurrentNote(){try{area.value=localStorage.getItem(notePrefix+current)||''}catch(e){area.value=''}}
+function go(i){
+ saveCurrentNote();current=Math.max(0,Math.min(pages.length-1,i));
+ pages.forEach((p,n)=>p.classList.toggle('active',n===current));
+ buttons.forEach(b=>b.classList.toggle('active',+b.dataset.index===current));
+ document.getElementById('cover').style.display=current===0?'block':'none';
+ document.getElementById('counter').textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+ document.getElementById('bar').style.width=((current+1)/pages.length*100)+'%';
+ document.getElementById('prev').disabled=current===0;document.getElementById('next').disabled=current===pages.length-1;
+ loadCurrentNote();save.textContent='Сохранить заметку';
+ if(buttons[current])buttons[current].scrollIntoView({block:'nearest'});
+ window.scrollTo({top:0,behavior:'smooth'});
+ const menu=document.querySelector('aside');menu.classList.remove('open');document.getElementById('menuToggle').setAttribute('aria-expanded','false');
+}
 document.getElementById('prev').onclick=()=>go(current-1);document.getElementById('next').onclick=()=>go(current+1);document.getElementById('print').onclick=()=>window.print();
-document.getElementById('larger').onclick=()=>{font=Math.min(19,font+1);document.querySelectorAll('.prose').forEach(x=>x.style.fontSize=font+'px')};document.getElementById('smaller').onclick=()=>{font=Math.max(11,font-1);document.querySelectorAll('.prose').forEach(x=>x.style.fontSize=font+'px')};
-const key='alla-vozvrashchenie-k-sebe-2027-notes';const area=document.getElementById('notes');try{area.value=localStorage.getItem(key)||''}catch(e){}document.getElementById('save').onclick=()=>{try{localStorage.setItem(key,area.value);document.getElementById('save').textContent='Сохранено ✓';setTimeout(()=>document.getElementById('save').textContent='Сохранить заметки',1400)}catch(e){alert('Браузер не разрешил сохранить заметки. Скопируй их в отдельный файл.')}};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(current+1);if(e.key==='ArrowLeft')go(current-1)});let sx=0;document.getElementById('paper').addEventListener('touchstart',e=>sx=e.changedTouches[0].screenX,{passive:true});document.getElementById('paper').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-sx;if(Math.abs(dx)>65)go(current+(dx<0?1:-1))},{passive:true});go(0);
+document.getElementById('larger').onclick=()=>{font=Math.min(19,font+1);document.querySelectorAll('.prose').forEach(x=>x.style.fontSize=font+'px')};
+document.getElementById('smaller').onclick=()=>{font=Math.max(11,font-1);document.querySelectorAll('.prose').forEach(x=>x.style.fontSize=font+'px')};
+document.getElementById('menuToggle').onclick=()=>{const a=document.querySelector('aside');a.classList.toggle('open');document.getElementById('menuToggle').setAttribute('aria-expanded',a.classList.contains('open')?'true':'false')};
+area.addEventListener('input',()=>{save.textContent='Есть несохранённые изменения'});
+save.onclick=()=>{saveCurrentNote();save.textContent='Сохранено ✓'};
+document.addEventListener('keydown',e=>{if(e.target.matches('textarea,input'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(current+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(current-1)}});
+let sx=0;document.getElementById('paper').addEventListener('touchstart',e=>sx=e.changedTouches[0].screenX,{passive:true});
+document.getElementById('paper').addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-sx;if(Math.abs(dx)>65)go(current+(dx<0?1:-1))},{passive:true});
+go(0);
 </script></body></html>
